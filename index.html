@@ -2842,7 +2842,7 @@
         localStorage.setItem("cb_activeUser", activeUser);
         updateClockGreetingAndBirthday();
         closeAllModals();
-        showToast(`Profil aktif diubah ke ${PROFILES[activeUser].displayName} (Ultah: ${PROFILES[activeUser].bdayDateStr})`, "fa-user-check");
+        showToast(`Profil diubah ke ${PROFILES[activeUser].displayName})`, "fa-user-check");
       });
     });
 
@@ -2963,7 +2963,7 @@
       const count = parseInt(document.getElementById(sender === "chian" ? "jumlahChian" : "jumlahBimtol").value);
       const messages = {
         ml: ["Ayooo Login ML! 🎮", "Login Login ML!! Push Rank yuk!"],
-        gi: ["Ayooo Login Genshin! ✨", "Login Coop Genshin yuk!!"],
+        gi: ["Ayooo Login Genshin! ✨", "Coop Genshin yuk!!"],
         poke: sender === "chian" ? ["Haloo!!! Chian nyenggol Bima! 👉", "Halooo Bimaaaaaa!"] : ["Haloo!!! Bima nyenggol Chian! 👉", "Halooo Chiannnnnnn!"],
         streak: ["Woyy Api TikTok Woyyyyy 🔥", "Apinya belum nyalaaa!", "NYALAIN APINYA! 🔥"]
       };
