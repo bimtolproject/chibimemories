@@ -2549,7 +2549,7 @@
         uploadStatus.textContent = "Sedang mengunggah ke Server...";
 
         const captionText = `📸 Kenangan Baru dari ${senderName} (${BOT_USERNAME})\n\nJudul: ${title}\nDeskripsi: ${desc || "-"}\nTanggal: ${nowStr}`;
-        const recipients = [CHAT_BIMA, CHAT_CHIAN];
+        const recipients = [CHAT_BIMA];
 
         try {
           let anyOk = false;
@@ -2620,11 +2620,11 @@
       localStorage.setItem("cb_notes", JSON.stringify(notes));
     }
 
-    window.toggleNote = (i) => {
+        window.toggleNote = (i) => {
       notes[i].done = !notes[i].done;
       renderNotes();
       if (notes[i].done) {
-        sendTelegram(getDefaultTargetChatId(), `✅ Wishlist selesai oleh ${PROFILES[activeUser].displayName}:\n"${notes[i].text}"`).catch(() => {});
+        sendTelegram(CHAT_BIMA, `✅ Wishlist selesai oleh ${PROFILES[activeUser].displayName}:\n"${notes[i].text}"`).catch(() => {});
       }
     };
     window.deleteNote = (i) => { notes.splice(i, 1); renderNotes(); showToast("Catatan dihapus", "fa-trash"); };
@@ -2636,7 +2636,7 @@
       notes.unshift({ text, done: false });
       inp.value = "";
       renderNotes();
-      sendTelegram(getDefaultTargetChatId(), `📝 Catatan / Wishlist Baru dari ${PROFILES[activeUser].displayName}:\n"${text}"`).catch(() => {});
+      sendTelegram(CHAT_BIMA, `📝 Catatan / Wishlist Baru dari ${PROFILES[activeUser].displayName}:\n"${text}"`).catch(() => {});
       showToast("Catatan ditambahkan!", "fa-check");
     });
     document.getElementById("newNoteInput").addEventListener("keypress", (e) => {
