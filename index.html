@@ -2214,8 +2214,8 @@
       }, 3000);
     }
 
-    // ==================== TELEGRAM BOT INTEGRATION (@chrisbim_bot) ====================
-    const TG_TOKEN = "9211771792:AAHhqEHxGzxjLl_TY6u7329tv2Bb1MwIGNw";
+        // ==================== TELEGRAM BOT INTEGRATION (@chrisbim_bot) ====================
+    const PROXY_URL = "https://chrisbim-bot.vercel.app/api/telegram";
     const BOT_USERNAME = "@chrisbim_bot";
     const CHAT_BIMA = "1917708915";
     const CHAT_CHIAN = "6708247690";
@@ -2225,7 +2225,7 @@
     }
 
     function sendTelegram(chatId, text) {
-      return fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      return fetch(`${PROXY_URL}?endpoint=sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, text })
@@ -2237,11 +2237,12 @@
       formData.append("chat_id", chatId);
       formData.append(fieldName, fileBlob);
       if (caption) formData.append("caption", caption);
-      return fetch(`https://api.telegram.org/bot${TG_TOKEN}/${endpoint}`, {
+      return fetch(`${PROXY_URL}?endpoint=${endpoint}`, {
         method: "POST",
         body: formData
       }).then(r => r.json());
     }
+    
 
     // ==================== THEME ENGINE ====================
     const htmlEl = document.documentElement;
